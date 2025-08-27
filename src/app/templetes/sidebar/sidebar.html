@@ -1,0 +1,8 @@
+<button (click)="toggleSidebar()" class="menuSwitch">menu</button>
+<nav class="sidebar" [class.open]="isOpen">
+  <button (click)="toggleSidebar()" class="btnClose">關閉</button>
+  <ul>
+  <li><a routerLink="/homepage">首頁</a></li>
+  <li><a routerLink="/nextpage">關於</a></li>
+  </ul>
+</nav>

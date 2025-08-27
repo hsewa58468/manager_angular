@@ -1,0 +1,81 @@
+:host {
+  --bright-blue: oklch(51.01% 0.274 263.83);
+  --electric-violet: oklch(53.18% 0.28 296.97);
+  --french-violet: oklch(47.66% 0.246 305.88);
+  --vivid-pink: oklch(69.02% 0.277 332.77/ 0.30);
+  --hot-red: oklch(61.42% 0.238 15.34/ 0.30);
+  --orange-red: oklch(63.438% 0.23919 31.847 / 0.30);
+
+  --gray-900: oklch(19.37% 0.006 300.98);
+  --gray-700: oklch(36.98% 0.014 302.71);
+  --gray-400: oklch(70.9% 0.015 304.04);
+
+  --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+    180deg,
+    var(--orange-red) 0%,
+    var(--vivid-pink) 50%,
+    var(--electric-violet) 100%
+  );
+
+  --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+    90deg,
+    var(--orange-red) 0%,
+    var(--vivid-pink) 50%,
+    var(--electric-violet) 90%
+  );
+
+  --pill-accent: var(--bright-blue);
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.chartWrap {
+  display: flex;
+  margin: auto;
+  padding: 20px;
+  width: fit-content;
+  max-width: 600px;
+  height: auto;
+  border-radius: 10px;
+  background: var(--red-to-pink-to-purple-vertical-gradient);
+}
+
+::ng-deep {
+  .ng-star-inserted {
+    .advanced-pie {
+      width: 40% !important;
+    }
+    .advanced-pie-legend-wrapper {
+      width: 60% !important;
+    }
+  }
+
+  /* 只針對 advanced-pie 移除 outer 樣式，其他圖表維持原本樣式 */
+  .ngx-charts-outer {
+    padding: 10px;
+    background-color: #ffffff35;
+    border-radius: 8px;
+  }
+  .advanced-pie {
+    .ngx-charts-outer {
+      padding: 0 !important;
+    }
+  }
+
+  .advanced-pie-legend {
+    .legend-items {
+      white-space: wrap;
+    }
+  }
+ 
+  .chart-legend {
+    .legend-title {
+      display: none;
+    }
+  }
+}

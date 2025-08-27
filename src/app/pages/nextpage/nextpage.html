@@ -1,0 +1,42 @@
+<div>
+  授權:CWA-6D31E61F-FC51-4744-8F22-D5CFC447B026
+  <h1>{{ title() }}</h1>
+  <div style="margin-bottom: 1em;">
+    <label>
+      名稱：<input [(ngModel)]="newName" placeholder="請輸入名稱">
+    </label>
+    <label style="margin-left: 1em;">
+      數值：<input type="number" [(ngModel)]="newValue" placeholder="請輸入數值">
+    </label>
+    <button (click)="addGeneration()">添加</button>
+    <button (click)="callGenerations()">送出</button>
+  </div>
+
+  <section *ngIf="generations.length > 0">
+    <h3>資料預覽</h3>
+    <ul [@listStagger]="generations.length">
+      <li *ngFor="let g of generations; let i = index">
+        {{ g.name }}：{{ g.value }}
+      </li>
+    </ul>
+  </section>
+  
+  <div style="margin-bottom: 1em;">
+    <label>
+      選擇圖表類型：
+      <select [(ngModel)]="chartType">
+        <option value="pie">圓餅圖</option>
+        <option value="advanced-pie">進階圓餅圖</option>
+        <option value="bar">直條圖</option>
+        <option value="bar-horizontal">橫條圖</option>
+        <option value="number-card">數字卡片</option>
+        <option value="tree-map">樹狀圖</option>
+      </select>
+    </label>
+  </div>
+  <app-pie-chart
+    [chartType]="chartType"
+    [generations]="generations"
+    [colorScheme]="colorScheme">
+  </app-pie-chart>
+</div>
